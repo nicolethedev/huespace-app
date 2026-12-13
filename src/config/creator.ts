@@ -11,35 +11,35 @@ export interface CreatorLink {
   label: string;
   description: string;
   url: string;
-  kind: 'support' | 'website' | 'social';
+  kind: 'support' | 'website' | 'contact';
 }
 
 export const CREATOR_CONFIG = {
   name: 'Nicole',
-  tagline: 'Made slowly as a passion project for overwhelmed days.',
+  tagline: 'Made as a passion project for overwhelming days.',
   note:
-    'huespace.app is free, ad-free, and built without accounts or tracking. If it gave you a quiet minute today and you would like to support its hosting and future app development, thank you so much.',
+    'huespace.app is ad-free and built without accounts or tracking. If it gave you a quiet minute today and you would like to support its hosting and future app development, please check out the links below. Thank you!',
   links: [
     {
       id: 'kofi',
-      label: 'Buy me a coffee',
+      label: 'Buy me an iced coffee',
       description: 'Support hosting & future mobile app development',
-      url: '', // e.g. 'https://ko-fi.com/yourhandle'
+      url: 'https://buymeacoffee.com/nicolethedev',
       kind: 'support',
     },
     {
       id: 'website',
       label: 'Creator website',
-      description: 'See other quiet projects & updates',
-      url: '', // e.g. 'https://yourdomain.com'
+      description: 'See other projects & updates',
+      url: 'https://nicolelogan.dev/',
       kind: 'website',
     },
     {
-      id: 'social',
-      label: 'Say hello',
-      description: 'Share a palette or send a kind note',
-      url: '', // e.g. 'https://instagram.com/yourhandle'
-      kind: 'social',
+      id: 'contact',
+      label: 'Say hello!',
+      description: 'I would love to hear from you',
+      url: 'mailto:hello@nicolelogan.dev',
+      kind: 'contact',
     },
   ] satisfies CreatorLink[],
 };

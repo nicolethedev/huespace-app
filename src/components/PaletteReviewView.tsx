@@ -13,6 +13,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import type { Palette, Swatch } from '../types';
+import { describeColor } from '../utils/color';
 import { formatMomentDateTime } from '../utils/format';
 
 const MAX_SWATCHES = 8;
@@ -21,6 +22,7 @@ interface PaletteReviewViewProps {
   palette: Palette;
   reducedMotion: boolean;
   saveArchiveEnabled: boolean;
+  showColorHints: boolean;
   onUpdatePaletteMeta: (patch: Partial<Pick<Palette, 'title' | 'reflection'>>) => void;
   onUpdateSwatchName: (swatchId: string, name: string) => void;
   onEditSwatchColor: (swatch: Swatch) => void;
@@ -37,6 +39,7 @@ export function PaletteReviewView({
   palette,
   reducedMotion,
   saveArchiveEnabled,
+  showColorHints,
   onUpdatePaletteMeta,
   onUpdateSwatchName,
   onEditSwatchColor,
@@ -221,7 +224,7 @@ export function PaletteReviewView({
                       aria-label={`Description for colour ${index + 1}`}
                       className="w-full rounded-lg bg-transparent py-0.5 text-sm font-medium text-[var(--ink-primary)] placeholder:font-normal placeholder:text-[var(--ink-muted)]/75 focus:outline-none"
                     />
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <button
                         type="button"
                         onClick={() => handleCopyHex(swatch)}
@@ -235,6 +238,11 @@ export function PaletteReviewView({
                           <Copy className="h-3 w-3 opacity-60" strokeWidth={1.8} />
                         )}
                       </button>
+                      {showColorHints && (
+                        <span className="text-xs capitalize text-[var(--ink-muted)]">
+                          {describeColor(swatch.hsl)}
+                        </span>
+                      )}
                       <button
                         type="button"
                         onClick={() => onEditSwatchColor(swatch)}

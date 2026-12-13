@@ -132,3 +132,74 @@ const CALM_STARTING_TONES: HSL[] = [
 export function getCalmStartingColor(index: number): HSL {
   return { ...CALM_STARTING_TONES[index % CALM_STARTING_TONES.length] };
 }
+
+/**
+ * Translates an HSL colour into a gentle, human-readable colour description
+ * (e.g. "muted sage green", "warm brown", "pale dusty blue") to support
+ * colourblind and low-vision users.
+ */
+export function describeColor(hsl: HSL): string {
+  const { h, s, l } = normalizeHsl(hsl);
+
+  if (l <= 7) return 'near black';
+  if (l >= 96) return 'near white';
+
+  // Neutral / near-neutral greys
+  if (s <= 9) {
+    const temp =
+      s >= 4
+        ? (h >= 15 && h <= 85) || h >= 330
+          ? 'warm '
+          : h >= 170 && h <= 265
+            ? 'cool '
+            : ''
+        : '';
+    if (l < 22) return `${temp}charcoal`;
+    if (l < 42) return `dark ${temp}grey`;
+    if (l < 66) return `${temp}grey`;
+    if (l < 84) return `soft ${temp}grey`;
+    return `pale ${temp}grey`;
+  }
+
+  // Perceptual hue family (handles browns, olives, pinks naturally)
+  let family = 'red';
+  if (h >= 345 || h < 12) {
+    family = l >= 66 ? 'pink' : s <= 35 && l >= 45 ? 'dusty rose' : 'red';
+  } else if (h < 25) {
+    family = l < 42 ? 'warm brown' : l >= 70 ? 'peach' : s <= 40 ? 'terracotta' : 'coral';
+  } else if (h < 44) {
+    family = l < 46 ? 'brown' : l >= 74 ? 'warm cream' : s <= 38 ? 'warm tan' : 'amber';
+  } else if (h < 66) {
+    family = l < 45 ? 'olive' : l >= 78 ? 'butter yellow' : s <= 38 ? 'ochre' : 'yellow';
+  } else if (h < 95) {
+    family = l < 40 ? 'dark olive' : s <= 35 ? 'moss green' : 'yellow-green';
+  } else if (h < 150) {
+    family = s <= 32 ? 'sage green' : 'green';
+  } else if (h < 176) {
+    family = s <= 34 ? 'seafoam' : 'teal green';
+  } else if (h < 198) {
+    family = s <= 32 ? 'misty teal' : 'teal';
+  } else if (h < 224) {
+    family = s <= 32 ? 'slate blue' : l >= 68 ? 'sky blue' : 'blue';
+  } else if (h < 252) {
+    family = s <= 30 ? 'dusty blue' : 'indigo blue';
+  } else if (h < 285) {
+    family = l >= 66 ? 'lavender' : s <= 32 ? 'muted violet' : 'violet';
+  } else if (h < 320) {
+    family = l < 40 ? 'plum' : l >= 68 ? 'lilac' : 'purple';
+  } else {
+    family = l < 42 ? 'berry' : l >= 68 ? 'soft pink' : 'rose';
+  }
+
+  // Add a clean lightness/saturation qualifier without repeating words
+  const hasLightWord = /^(dark|pale|soft|warm cream|butter)/.test(family);
+  const hasMutedWord = /^(muted|dusty|sage|slate|misty|moss|terracotta|warm tan)/.test(family);
+
+  if (l <= 24 && !hasLightWord) return `deep ${family}`;
+  if (l <= 36 && !hasLightWord) return `dark ${family}`;
+  if (l >= 78 && !hasLightWord) return `pale ${family}`;
+  if (s <= 26 && !hasMutedWord) return `muted ${family}`;
+  if (s >= 72 && l > 36 && l < 68 && !hasMutedWord) return `vivid ${family}`;
+  if (l >= 64 && !hasLightWord) return `soft ${family}`;
+  return family;
+}

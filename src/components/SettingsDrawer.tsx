@@ -3,8 +3,11 @@ import { motion } from 'framer-motion';
 import {
   Accessibility,
   BookOpen,
+  Check,
+  Copy,
   ExternalLink,
   Heart,
+  Mail,
   Monitor,
   Moon,
   SlidersHorizontal,
@@ -78,6 +81,19 @@ export function SettingsDrawer({
 }: SettingsDrawerProps) {
   const [tab, setTab] = useState<SettingsTab>('preferences');
   const [confirmClear, setConfirmClear] = useState(false);
+  const [copiedEmailId, setCopiedEmailId] = useState<string | null>(null);
+
+  const handleCopyEmail = async (id: string, email: string) => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopiedEmailId(id);
+      window.setTimeout(() => {
+        setCopiedEmailId((curr) => (curr === id ? null : curr));
+      }, 1800);
+    } catch {
+      // Ignore clipboard failures
+    }
+  };
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -123,7 +139,7 @@ export function SettingsDrawer({
               Settings &amp; Guide
             </h2>
             <p className="text-xs text-[var(--ink-muted)]">
-              Make huespace.app feel comfortable for your eyes and pace.
+              Make huespace.app feel comfortable for your needs.
             </p>
           </div>
           <button
@@ -172,7 +188,7 @@ export function SettingsDrawer({
               <div className="divide-y divide-[var(--border-soft)] rounded-2xl border border-[var(--border-soft)] bg-[var(--bg-surface)] px-4">
                 <ToggleRow
                   label="Mindful greeting prompts"
-                  description="Show a gentle grounding prompt when you open huespace.app. Turn off for a blank arrival."
+                  description="Show a grounding prompt when you open huespace.app. Turn off for a blank arrival."
                   checked={settings.showPrompts}
                   onChange={(showPrompts) => onUpdateSettings({ showPrompts })}
                 />
@@ -245,12 +261,12 @@ export function SettingsDrawer({
             <div className="space-y-5">
               <div className="rounded-2xl border border-[var(--border-soft)] bg-[var(--bg-surface)] p-5">
                 <h3 className="font-serif-editorial text-xl text-[var(--ink-primary)]">
-                  Why there is no camera
+                  Why is there no camera needed?
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
                   When we feel overwhelmed or overstimulated, our senses can go numb. Matching a
-                  colour by hand invites you to actually look closely—to notice whether a shadow
-                  leans cool blue or warm brown. You are not trying to be a camera;{' '}
+                  colour by hand invites you to actually look closely — to notice whether a shadow
+                  leans cool blue or warm brown. Give yourself time to notice the details. Your eyes are the only camera you need. And remember...{' '}
                   <em className="font-serif-editorial text-base text-[var(--ink-primary)]">
                     close enough is enough.
                   </em>
@@ -262,7 +278,7 @@ export function SettingsDrawer({
                   {
                     step: '01',
                     title: 'Look around & open the matcher',
-                    body: 'Let your eyes settle on one ordinary thing near you—a mug, a sleeve, a patch of sky, or light on a wall.',
+                    body: 'Let your eyes settle on one ordinary thing near you — a mug, a plant, a patch of sky, or light on a wall.',
                   },
                   {
                     step: '02',
@@ -357,6 +373,34 @@ export function SettingsDrawer({
                   checked={settings.highContrast}
                   onChange={(highContrast) => onUpdateSettings({ highContrast })}
                 />
+                <ToggleRow
+                  label="Show colour name hints"
+                  description="Displays a plain-language colour description (like “muted sage green” or “warm brown”) beside hex codes to support colour vision differences."
+                  checked={settings.showColorHints}
+                  onChange={(showColorHints) => onUpdateSettings({ showColorHints })}
+                />
+              </div>
+
+              {/* Warm, transparent note on visual accessibility */}
+              <div className="space-y-2.5 rounded-2xl border border-[var(--border-soft)] bg-[var(--bg-surface)] p-5">
+                <h3 className="font-serif-editorial text-lg text-[var(--ink-primary)]">
+                  A note on visual accessibility
+                </h3>
+                <p className="text-xs leading-relaxed text-[var(--ink-secondary)]">
+                  huespace.app is built around visual observation, which means it isn’t accessible
+                  to everyone—especially those who are blind or have significant vision loss. Sight
+                  is only one doorway into grounding, and noticing through sound, touch, or breath
+                  is just as real. For those with low vision, light sensitivity, or colour vision
+                  differences, these settings are here to help—and if there’s something that would
+                  make this space gentler for you, I’d truly love to hear from you.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setTab('support')}
+                  className="inline-flex items-center gap-1 pt-0.5 text-xs font-medium text-[var(--ink-primary)] transition-opacity hover:opacity-75"
+                >
+                  <span>Say hello or share a suggestion →</span>
+                </button>
               </div>
             </div>
           )}
@@ -379,6 +423,60 @@ export function SettingsDrawer({
               <div className="space-y-2.5">
                 {CREATOR_CONFIG.links.map((link) => {
                   const hasUrl = Boolean(link.url.trim());
+                  const isMailto = link.url.trim().toLowerCase().startsWith('mailto:');
+
+                  if (hasUrl && isMailto) {
+                    const emailAddress = link.url.trim().replace(/^mailto:/i, '').split('?')[0];
+                    const copied = copiedEmailId === link.id;
+                    return (
+                      <div
+                        key={link.id}
+                        className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--border-soft)] bg-[var(--bg-surface)] p-4 transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]"
+                      >
+                        <a
+                          href={link.url}
+                          className="min-w-0 flex-1"
+                        >
+                          <span className="block text-sm font-medium text-[var(--ink-primary)]">
+                            {link.label}
+                          </span>
+                          <span className="block text-xs text-[var(--ink-muted)]">
+                            {link.description}
+                          </span>
+                        </a>
+                        <div className="flex shrink-0 items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => handleCopyEmail(link.id, emailAddress)}
+                            aria-label={`Copy ${emailAddress}`}
+                            title="Copy email address"
+                            className="inline-flex items-center gap-1 rounded-full border border-[var(--border-soft)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+                          >
+                            {copied ? (
+                              <>
+                                <Check className="h-3.5 w-3.5" strokeWidth={2} />
+                                <span>Copied</span>
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="h-3.5 w-3.5" strokeWidth={1.7} />
+                                <span>Copy</span>
+                              </>
+                            )}
+                          </button>
+                          <a
+                            href={link.url}
+                            aria-label={`Email ${emailAddress}`}
+                            title="Open email app"
+                            className="rounded-full p-2 text-[var(--ink-muted)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)]"
+                          >
+                            <Mail className="h-4 w-4" strokeWidth={1.7} />
+                          </a>
+                        </div>
+                      </div>
+                    );
+                  }
+
                   if (hasUrl) {
                     return (
                       <a

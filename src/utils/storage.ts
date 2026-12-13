@@ -19,6 +19,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   reducedMotion: false,
   largerText: false,
   highContrast: false,
+  showColorHints: false,
   preferredPickerMode: 'field',
 };
 

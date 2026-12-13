@@ -352,6 +352,7 @@ export function App() {
           collectedSwatches={currentSwatches}
           editingSwatchId={editingSwatchId}
           pickerMode={settings.preferredPickerMode}
+          showColorHints={settings.showColorHints}
           reducedMotion={effectiveReducedMotion}
           onChangePickerMode={(preferredPickerMode) =>
             handleUpdateSettings({ preferredPickerMode })
@@ -379,6 +380,7 @@ export function App() {
           palette={activePalette}
           reducedMotion={effectiveReducedMotion}
           saveArchiveEnabled={settings.saveArchive}
+          showColorHints={settings.showColorHints}
           onUpdatePaletteMeta={handleUpdatePaletteMeta}
           onUpdateSwatchName={handleUpdateSwatchName}
           onEditSwatchColor={handleSelectSwatchToEdit}

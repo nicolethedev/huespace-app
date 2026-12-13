@@ -12,6 +12,7 @@ import {
 import type { HSL, Swatch } from '../types';
 import {
   clamp,
+  describeColor,
   hslToCss,
   hslToHex,
   hslToHsv,
@@ -27,6 +28,7 @@ interface FullscreenMatcherProps {
   collectedSwatches: Swatch[];
   editingSwatchId: string | null;
   pickerMode: 'field' | 'hsl';
+  showColorHints: boolean;
   reducedMotion: boolean;
   onChangePickerMode: (mode: 'field' | 'hsl') => void;
   onCaptureColor: (hsl: HSL) => void;
@@ -41,6 +43,7 @@ export function FullscreenMatcher({
   collectedSwatches,
   editingSwatchId,
   pickerMode,
+  showColorHints,
   reducedMotion,
   onChangePickerMode,
   onCaptureColor,
@@ -63,6 +66,7 @@ export function FullscreenMatcher({
   }, [initialColor, editingSwatchId]);
 
   const hex = useMemo(() => hslToHex(hsl), [hsl]);
+  const colorHint = useMemo(() => describeColor(hsl), [hsl]);
   const hsv = useMemo(() => hslToHsv(hsl), [hsl]);
   const darkInk = useMemo(() => prefersDarkInk(hsl), [hsl]);
 
@@ -439,8 +443,16 @@ export function FullscreenMatcher({
                     </button>
                   </div>
 
-                  <div className="flex items-center gap-2">
-                    <span className={`font-mono-soft text-xs tracking-wide ${inkMuted}`}>
+                  <div className="flex items-center gap-2 min-w-0">
+                    {showColorHints && (
+                      <span
+                        aria-live="polite"
+                        className={`truncate text-xs capitalize ${inkText}`}
+                      >
+                        {colorHint}
+                      </span>
+                    )}
+                    <span className={`font-mono-soft shrink-0 text-xs tracking-wide ${inkMuted}`}>
                       {hex}
                     </span>
                     <button
@@ -463,7 +475,7 @@ export function FullscreenMatcher({
                       role="slider"
                       tabIndex={0}
                       aria-label="Colour tone and depth field. Use arrow keys or drag to adjust."
-                      aria-valuetext={`${hex}, saturation ${hsl.s}%, lightness ${hsl.l}%`}
+                      aria-valuetext={`${colorHint}, ${hex}, saturation ${hsl.s}%, lightness ${hsl.l}%`}
                       onPointerDown={handleFieldPointerDown}
                       onPointerMove={handleFieldPointerMove}
                       onPointerUp={handleFieldPointerUp}

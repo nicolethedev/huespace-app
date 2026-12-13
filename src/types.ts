@@ -49,6 +49,7 @@ export interface AppSettings {
   reducedMotion: boolean;
   largerText: boolean;
   highContrast: boolean;
+  showColorHints: boolean;
   preferredPickerMode: 'field' | 'hsl';
 }
 
