@@ -106,25 +106,50 @@ body {
 @keyframes calm-breathe {
   0%,
   100% {
-    transform: translate(-50%, -50%) scale(0.92);
-    opacity: 0.48;
+    transform: translate(-50%, -50%) scale(0.84);
+    opacity: 0.42;
   }
   50% {
-    transform: translate(-50%, -50%) scale(1.1);
-    opacity: 0.82;
+    transform: translate(-50%, -50%) scale(1.14);
+    opacity: 0.92;
+  }
+}
+
+@keyframes calm-ring {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(0.88);
+    opacity: 0.16;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.16);
+    opacity: 0.42;
   }
 }
 
 .animate-calm-breathe {
-  animation: calm-breathe 8.4s ease-in-out infinite;
+  animation: calm-breathe 8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-calm-ring {
+  animation: calm-ring 8s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
 [data-reduced-motion="true"] .animate-calm-breathe,
+[data-reduced-motion="true"] .animate-calm-ring {
+  animation: none !important;
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 0.55;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-calm-breathe {
+  .animate-calm-breathe,
+  .animate-calm-ring {
     animation: none !important;
     transform: translate(-50%, -50%) scale(1);
-    opacity: 0.62;
+    opacity: 0.55;
   }
 }
 

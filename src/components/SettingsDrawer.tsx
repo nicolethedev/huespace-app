@@ -111,8 +111,8 @@ export function SettingsDrawer({
   ];
 
   const themeChoices: { id: ThemePreference; label: string; icon: typeof Sun }[] = [
-    { id: 'light', label: 'Warm paper', icon: Sun },
-    { id: 'dim', label: 'Dim calm', icon: Moon },
+    { id: 'light', label: 'Light', icon: Sun },
+    { id: 'dim', label: 'Dark', icon: Moon },
     { id: 'system', label: 'System', icon: Monitor },
   ];
 
@@ -277,13 +277,13 @@ export function SettingsDrawer({
                 {[
                   {
                     step: '01',
-                    title: 'Look around & open the matcher',
-                    body: 'Let your eyes settle on one ordinary thing near you — a mug, a plant, a patch of sky, or light on a wall.',
+                    title: 'Open the colour matcher & start to look around',
+                    body: 'Let your eyes settle on one ordinary thing near you — a mug, a plant, a magazine, or light on a wall.',
                   },
                   {
                     step: '02',
-                    title: 'Hold your screen beside it',
-                    body: 'Use the Field pad or HSL sliders to gently mix the colour. Tap “Pure view” (or press Space on desktop) to hide every control and compare pure colour side-by-side.',
+                    title: 'Notice the colours',
+                    body: 'Use the field pad or HSL sliders to gently mix the colour. Tap “pure view” (or press Space on desktop) to hide every control and compare pure colour with the object.',
                   },
                   {
                     step: '03',
@@ -292,8 +292,8 @@ export function SettingsDrawer({
                   },
                   {
                     step: '04',
-                    title: 'Name your colours & save a keepsake',
-                    body: 'Add gentle descriptions, a title, or a short reflection afterwards. Export a Polaroid, Gallery Card, or Lock Screen wallpaper—or share straight into Apple Journal on iPhone.',
+                    title: 'Name your colours & save as a keepsake',
+                    body: 'Add descriptions, a title, or a short reflection afterwards. Export a Polaroid, Gallery Card, or Lock Screen wallpaper or share straight into your Journal app on iPhone.',
                   },
                 ].map((item) => (
                   <li
@@ -327,7 +327,7 @@ export function SettingsDrawer({
               {/* Theme / low-glare picker */}
               <div className="space-y-2.5">
                 <p className="font-mono-soft text-[11px] tracking-[0.14em] uppercase text-[var(--ink-muted)]">
-                  Surface &amp; light comfort
+                  Theme options
                 </p>
                 <div className="grid grid-cols-3 gap-2">
                   {themeChoices.map((choice) => {

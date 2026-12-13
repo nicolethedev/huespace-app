@@ -333,6 +333,7 @@ export function App() {
         />
       )}
 
+      <div className={view === 'matcher' ? '' : 'relative z-10'}>
       {view === 'home' && (
         <HomeView
           prompt={prompt}
@@ -411,6 +412,7 @@ export function App() {
           onOpenSettings={() => setSettingsOpen(true)}
         />
       )}
+      </div>
 
       <AnimatePresence>
         {exportOpen && activePalette && activePalette.swatches.length > 0 && (
