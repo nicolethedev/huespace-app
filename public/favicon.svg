@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="bg" cx="35%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#FAF7F1" />
+      <stop offset="100%" stop-color="#EBE4D8" />
+    </radialGradient>
+    <radialGradient id="orb1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D49B7E" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#D49B7E" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="orb2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8FA89B" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#8FA89B" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="orb3" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#9A9EB8" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#9A9EB8" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#bg)" />
+  <circle cx="50" cy="52" r="42" fill="url(#orb1)" />
+  <circle cx="80" cy="58" r="40" fill="url(#orb2)" />
+  <circle cx="62" cy="82" r="38" fill="url(#orb3)" />
+  <circle cx="64" cy="64" r="22" fill="#FAF7F1" fill-opacity="0.55" />
+</svg>
