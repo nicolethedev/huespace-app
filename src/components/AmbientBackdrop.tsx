@@ -23,7 +23,7 @@ export function AmbientBackdrop({
       {/* Subtle archival paper surface */}
       <div className="paper-grain absolute inset-0" />
 
-      {/* Soft atmospheric colour washes */}
+      {/* Atmospheric colour washes */}
       <div
         className="absolute -top-24 -left-24 h-[28rem] w-[28rem] rounded-full blur-[110px] transition-colors duration-1000"
         style={{
@@ -46,7 +46,7 @@ export function AmbientBackdrop({
         }}
       />
 
-      {/* Quiet silent breathing halo on arrival */}
+      {/* Breathing halo on arrival */}
       {breathing && (
         <>
           <div

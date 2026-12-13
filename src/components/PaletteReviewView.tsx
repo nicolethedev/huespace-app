@@ -122,7 +122,7 @@ export function PaletteReviewView({
               value={palette.reflection}
               maxLength={140}
               onChange={(e) => onUpdatePaletteMeta({ reflection: e.target.value })}
-              placeholder="A quiet note about where you are or how this moment feels (optional)…"
+              placeholder="A note about where you are or how this moment feels (optional)…"
               aria-label="Optional reflection note"
               className="font-serif-editorial w-full bg-transparent text-base italic text-[var(--ink-secondary)] placeholder:text-[var(--ink-muted)]/65 focus:outline-none sm:text-lg"
             />
@@ -173,9 +173,7 @@ export function PaletteReviewView({
             <h2 className="font-serif-editorial text-xl text-[var(--ink-primary)]">
               What you noticed
             </h2>
-            <p className="text-xs text-[var(--ink-muted)]">
-              Give your colours a name to remember it in this moment.
-            </p>
+            
           </div>
 
           {palette.swatches.length === 0 ? (
@@ -293,7 +291,7 @@ export function PaletteReviewView({
 
           {saveArchiveEnabled && palette.swatches.length > 0 && (
             <p className="pt-2 text-center text-xs text-[var(--ink-muted)]">
-              Saved to your browser archive, only on this device.
+              Saved to your browser archive & only on this device.
             </p>
           )}
         </section>

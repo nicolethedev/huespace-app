@@ -40,7 +40,7 @@ export function ArchiveView({
               Local archive
             </p>
             <h1 className="font-serif-editorial mt-1 text-3xl text-[var(--ink-primary)] sm:text-4xl">
-              Some moments you noticed
+              Some recent moments...
             </h1>
           </div>
 
@@ -82,10 +82,10 @@ export function ArchiveView({
               ))}
             </div>
             <h2 className="font-serif-editorial text-2xl text-[var(--ink-primary)]">
-              Your shelf is quiet
+              Your shelf empty
             </h2>
             <p className="mt-2 max-w-sm text-sm leading-relaxed text-[var(--ink-secondary)]">
-              Palettes you notice stay privately right here in your browser—no accounts, no cloud.
+              Palettes you notice stay privately right here in your browser — no account needed.
             </p>
             <button
               type="button"

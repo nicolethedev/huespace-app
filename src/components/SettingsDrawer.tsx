@@ -139,7 +139,7 @@ export function SettingsDrawer({
               Settings &amp; Guide
             </h2>
             <p className="text-xs text-[var(--ink-muted)]">
-              Make huespace.app feel comfortable for your needs.
+              Make Huespace feel comfortable for your needs.
             </p>
           </div>
           <button
@@ -188,7 +188,7 @@ export function SettingsDrawer({
               <div className="divide-y divide-[var(--border-soft)] rounded-2xl border border-[var(--border-soft)] bg-[var(--bg-surface)] px-4">
                 <ToggleRow
                   label="Mindful greeting prompts"
-                  description="Show a grounding prompt when you open huespace.app. Turn off for a blank arrival."
+                  description="Show a grounding prompt when you open Huespace. Turn off for a blank arrival."
                   checked={settings.showPrompts}
                   onChange={(showPrompts) => onUpdateSettings({ showPrompts })}
                 />
@@ -207,7 +207,7 @@ export function SettingsDrawer({
                     Privacy &amp; local data
                   </h3>
                   <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
-                    huespace.app has no accounts, no analytics, and never accesses your camera. You
+                    Huespace has no accounts, no analytics, and never accesses your camera. You
                     currently have{' '}
                     <span className="font-mono-soft text-[var(--ink-secondary)]">
                       {archiveCount}
@@ -317,7 +317,7 @@ export function SettingsDrawer({
 
               <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
                 Tip: On mobile, choose “Add to Home Screen” in your browser’s share menu to use
-                huespace.app full-screen and offline.
+                Huespace full-screen and offline.
               </p>
             </div>
           )}
@@ -387,12 +387,12 @@ export function SettingsDrawer({
                   A note on visual accessibility
                 </h3>
                 <p className="text-xs leading-relaxed text-[var(--ink-secondary)]">
-                  huespace.app is built around visual observation, which means it isn’t accessible
-                  to everyone—especially those who are blind or have significant vision loss. Sight
+                  Huespace is built around visual observation, which means it isn’t accessible
+                  to everyone — especially those who are blind or have significant vision loss. Sight
                   is only one doorway into grounding, and noticing through sound, touch, or breath
                   is just as real. For those with low vision, light sensitivity, or colour vision
-                  differences, these settings are here to help—and if there’s something that would
-                  make this space gentler for you, I’d truly love to hear from you.
+                  differences, these settings are here to help — and if there’s something that would
+                  make this space better, I’d truly love to hear from you.
                 </p>
                 <button
                   type="button"

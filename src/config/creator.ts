@@ -18,7 +18,7 @@ export const CREATOR_CONFIG = {
   name: 'Nicole',
   tagline: 'Made as a passion project for overwhelming days.',
   note:
-    'huespace.app is ad-free and built without accounts or tracking. If it gave you a quiet minute today and you would like to support its hosting and future app development, please check out the links below. Thank you!',
+    'Huespace is ad-free and built without accounts or tracking. If it gave you a quiet minute today and you would like to support its hosting and future app development, please check out the links below. Thank you!',
   links: [
     {
       id: 'kofi',

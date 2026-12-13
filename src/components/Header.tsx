@@ -30,11 +30,11 @@ export function Header({
             className="h-3.5 w-3.5 rounded-full shadow-xs ring-1 ring-black/10 transition-transform duration-500 group-hover:scale-110"
             style={{
               background:
-                'radial-gradient(circle at 30% 30%, #E2B397 0%, #9CB5A8 55%, #9B9FB9 100%)',
+                'radial-gradient(circle at 30% 30%, #E2B397 0%, #855A95 55%, #9B9FB9 100%)',
             }}
           />
           <span className="font-serif-editorial text-xl tracking-tight text-[var(--ink-primary)]">
-            huespace.app
+            huespace
           </span>
         </button>
 
